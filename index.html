@@ -74,6 +74,48 @@ summary{cursor:pointer;font-size:12px;font-weight:700;color:#35576b}
 .subject-row{border:1px solid var(--line);border-radius:8px;padding:10px}
 .subject-row .top{display:flex;justify-content:space-between;font-size:13px}
 .small{font-size:11px;color:var(--muted)}
+
+.calendar-finish{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.finish-card{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fafbfc}
+.finish-card small{display:block;color:var(--muted);font-size:10px}
+.finish-card b{display:block;font-size:14px;margin-top:3px}
+.calendar-months{display:grid;grid-template-columns:1fr;gap:14px}
+.calendar-month{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.calendar-month-title{padding:12px 14px;background:#f4f6f8;font-size:17px;font-weight:900;color:var(--navy);border-bottom:1px solid var(--line)}
+.calendar-scroll{overflow-x:auto}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+.calendar-weekday{padding:7px 3px;text-align:center;font-size:11px;font-weight:800;background:#fafbfc;border-bottom:1px solid var(--line);color:var(--muted)}
+.calendar-cell{min-height:112px;padding:5px;border-right:1px solid #e8edf0;border-bottom:1px solid #e8edf0;min-width:0}
+.calendar-cell:nth-child(7n){border-right:0}
+.calendar-cell.blank{background:#fafbfc}
+.calendar-cell.has-plan{background:#fff}
+.calendar-cell.finish-day{background:#f4f8fa}
+.calendar-date{font-size:12px;font-weight:900;color:#344b5b;margin-bottom:4px;display:flex;justify-content:space-between;gap:2px}
+.calendar-today-note{font-size:9px;color:var(--muted);font-weight:500}
+.calendar-chip{font-size:10px;line-height:1.25;padding:3px 4px;border-radius:4px;margin:3px 0;overflow-wrap:anywhere;background:#edf2f5;color:#29485e}
+.calendar-chip b{font-weight:900}
+.calendar-chip.police{background:#e8f1f7;color:#24516d}
+.calendar-chip.constitution{background:#f1ecf8;color:#5a477b}
+.calendar-chip.general{background:#fcefe5;color:#875329}
+.calendar-chip.special{background:#e8f3ed;color:#32634b}
+.calendar-chip.investigation{background:#f8edf0;color:#81465a}
+.calendar-complete{display:block;font-size:9px;font-weight:900;margin-top:2px;color:#1e6348}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.calendar-legend span{font-size:10px;border:1px solid var(--line);padding:4px 7px;border-radius:20px}
+.calendar-finish-label{font-size:10px;color:var(--muted);margin-top:6px}
+@media(max-width:800px){
+ .calendar-finish{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .calendar-grid{min-width:770px}
+ .calendar-cell{min-height:104px}
+}
+@media print{
+ .calendar-month{break-inside:avoid}
+ .calendar-cell{min-height:94px}
+ .calendar-grid{min-width:0}
+ .calendar-chip{font-size:8px}
+ .calendar-finish{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
 .footer{font-size:11px;color:var(--muted);text-align:center;padding:18px}
 @media(max-width:800px){.wrap{padding:12px}.kpis{grid-template-columns:repeat(2,1fr)}.speed-grid{grid-template-columns:repeat(2,1fr)}.schedule-grid{grid-template-columns:1fr}.subject-progress{grid-template-columns:1fr}.review-list{grid-template-columns:1fr}header{padding:22px 18px}header h1{font-size:23px}}
 @media print{body{background:#fff}.wrap{max-width:none;padding:0}.section,.day-card,header{break-inside:avoid;box-shadow:none}.controls .btn{display:none}.section{border:0;padding:10px 0}.schedule-grid{grid-template-columns:repeat(2,1fr)}details:not([open])>.lesson-list{display:block}.footer{display:none}}
@@ -83,7 +125,7 @@ summary{cursor:pointer;font-size:12px;font-weight:700;color:#35576b}
 <div class="wrap">
 <header>
   <h1>경찰시험 통합 학습관리표</h1>
-  <p>헌법 59강 · 경찰학 143강 반영본 v11 · 날짜별 강의 묶음 · 과목별 배속</p>
+  <p>헌법 59강 · 경찰학 143강 반영본 v12 · 월간 캘린더 · 완강 예정일 · 과목별 배속</p>
 </header>
 
 <div class="kpis">
@@ -121,6 +163,17 @@ summary{cursor:pointer;font-size:12px;font-weight:700;color:#35576b}
   </table>
 </section>
 
+
+<section class="section" id="calendarSection">
+  <h2>전체 학습 캘린더</h2>
+  <p class="muted small">현재 완료 체크와 학습 시작일을 기준으로 과목별 강의 묶음이 배정된 날짜를 월간 달력으로 표시합니다. 각 과목의 마지막 강의 날짜가 완강 예정일입니다.</p>
+  <div id="calendarFinish" class="calendar-finish"></div>
+  <div id="calendarMonths" class="calendar-months"></div>
+  <div class="calendar-legend">
+    <span>경찰학</span><span>헌법</span><span>형법총론</span><span>형법각론</span><span>수사증거</span>
+  </div>
+</section>
+
 <section class="section">
   <h2>전체 강의 배정표</h2>
   <div class="controls">
@@ -155,7 +208,7 @@ summary{cursor:pointer;font-size:12px;font-weight:700;color:#35576b}
     <li>강의계획의 하루·주간 총시간은 신규 강의 수강시간만 계산하며 복습시간은 포함하지 않습니다.</li>
   </ul>
 </section>
-<div class="footer">수정본 v11 · 12/9 시작 · 과목별 최신 수강 진도 반영 · 경찰학 143강 · 헌법 새 59강 · 완료 체크는 현재 브라우저에 저장됩니다.</div>
+<div class="footer">수정본 v12 · 12/9 시작 · 과목별 최신 수강 진도 반영 · 경찰학 143강 · 헌법 새 59강 · 완료 체크는 현재 브라우저에 저장됩니다.</div>
 </div>
 
 <script>
@@ -256,6 +309,69 @@ function buildSchedule(start){
   }
   return out;
 }
+
+function calendarRangeLabel(group){
+  if(group.rangeLabel) return group.rangeLabel;
+  const nums=group.lessons.map(x=>x.num).sort((a,b)=>a-b);
+  return nums.length===1?`${nums[0]}강`:`${nums[0]}~${nums[nums.length-1]}강`;
+}
+function renderCalendar(schedule){
+  const planned=schedule.filter(day=>day.groups.length);
+  const finishDates={};
+  planned.forEach(day=>day.groups.forEach(group=>{finishDates[group.subject]=day.date;}));
+  const subjectNames={"경찰학":"경찰학","헌법":"헌법","총론":"형법총론","각론":"형법각론","수사증거":"수사증거"};
+  const finishOrder=["경찰학","헌법","총론","각론","수사증거"];
+  const finishEl=document.getElementById("calendarFinish");
+  finishEl.innerHTML=finishOrder.map(subject=>{
+    const date=finishDates[subject];
+    return `<div class="finish-card"><small>${subjectNames[subject]} 완강 예정</small><b>${date?dateLabel(date):"일정 없음"}</b></div>`;
+  }).join("")+`<div class="finish-card"><small>전체 완강 예정</small><b>${planned.length?dateLabel(planned[planned.length-1].date):"-"}</b></div>`;
+
+  const byDate={};
+  schedule.forEach(day=>{byDate[day.date]=day;});
+  const firstDate=new Date((schedule[0]?.date||"2026-12-09")+"T12:00:00");
+  const lastDate=new Date((planned[planned.length-1]?.date||schedule[0]?.date||"2026-12-09")+"T12:00:00");
+  const months=[];
+  let cursor=new Date(firstDate.getFullYear(),firstDate.getMonth(),1);
+  const lastMonth=new Date(lastDate.getFullYear(),lastDate.getMonth(),1);
+  while(cursor<=lastMonth){
+    months.push({year:cursor.getFullYear(),month:cursor.getMonth()});
+    cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);
+  }
+  const weekdayHeads=["월","화","수","목","금","토","일"];
+  const classBySubject={"경찰학":"police","헌법":"constitution","총론":"general","각론":"special","수사증거":"investigation"};
+  const monthHtml=months.map(({year,month})=>{
+    const first=new Date(year,month,1);
+    const offset=(first.getDay()+6)%7;
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    let cells="";
+    for(let i=0;i<offset;i++) cells+=`<div class="calendar-cell blank"></div>`;
+    for(let dayNum=1;dayNum<=daysInMonth;dayNum++){
+      const date=`${year}-${String(month+1).padStart(2,"0")}-${String(dayNum).padStart(2,"0")}`;
+      const info=byDate[date];
+      const groups=info?.groups||[];
+      const isFinish=groups.some(g=>finishDates[g.subject]===date);
+      const chips=groups.map(group=>{
+        const subject=subjectNames[group.subject]||group.display;
+        const range=calendarRangeLabel(group);
+        const isSubjectFinish=finishDates[group.subject]===date;
+        return `<div class="calendar-chip ${classBySubject[group.subject]||""}"><b>${esc(subject)}</b> ${esc(range)}${isSubjectFinish?`<span class="calendar-complete">완강 예정</span>`:""}</div>`;
+      }).join("");
+      cells+=`<div class="calendar-cell ${groups.length?"has-plan":""} ${isFinish?"finish-day":""}">
+        <div class="calendar-date"><span>${dayNum}</span>${isFinish?`<span class="calendar-today-note">완강</span>`:""}</div>${chips}
+      </div>`;
+    }
+    const totalCells=offset+daysInMonth;
+    const trailing=(7-totalCells%7)%7;
+    for(let i=0;i<trailing;i++) cells+=`<div class="calendar-cell blank"></div>`;
+    return `<div class="calendar-month">
+      <div class="calendar-month-title">${year}년 ${month+1}월</div>
+      <div class="calendar-scroll"><div class="calendar-grid">${weekdayHeads.map(d=>`<div class="calendar-weekday">${d}</div>`).join("")}${cells}</div></div>
+    </div>`;
+  }).join("");
+  document.getElementById("calendarMonths").innerHTML=monthHtml;
+}
+
 function esc(s){
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -323,6 +439,7 @@ function render(){
     if(openGroupIds.has(el.dataset.groupId)) el.open=true;
   });
 
+  renderCalendar(schedule);
   renderWeekly(schedule);
   renderProgress();
   updateKpis();

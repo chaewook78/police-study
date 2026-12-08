@@ -1,6 +1,6 @@
 /* 경찰시험 통합 학습관리표 · Service Worker */
 const CACHE_PREFIX = "police-study-";
-const CACHE_NAME = "police-study-v11";
+const CACHE_NAME = "police-study-v12";
 
 const APP_URL = new URL("./", self.registration.scope).href;
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
